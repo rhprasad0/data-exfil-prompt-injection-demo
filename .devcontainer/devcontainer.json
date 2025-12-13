@@ -1,0 +1,37 @@
+{
+    "name": "Prompt Injection Demo",
+    "image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm",
+
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": true,
+            "configureZshAsDefaultShell": true
+        }
+    },
+
+    "forwardPorts": [8888],
+
+    "portsAttributes": {
+        "8888": {
+            "label": "Exfiltration Listener",
+            "onAutoForward": "notify"
+        }
+    },
+
+    "postCreateCommand": "cp .env.example .env && echo '✅ Demo environment ready!'",
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "terminal.integrated.defaultProfile.linux": "zsh"
+            }
+        }
+    },
+
+    "remoteUser": "vscode"
+}
